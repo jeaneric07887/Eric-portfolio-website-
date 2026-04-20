@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <meta name="description" content="Eric Developer - Full Stack Portfolio showcasing PHP, Node.js, MySQL expertise. Professional web development services from 100k to 1M RWF.">
+  <meta name="keywords" content="Full Stack Developer, PHP, Node.js, MySQL, Portfolio, Web Development Rwanda">
+  <meta name="author" content="Eric Developer">
+  <title>Eric Developer | Full Stack Portfolio | PHP & Node.js Expert</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ========== STYLE.CSS (Embedded for single-file but fully separated in spirit) ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0a0f1e;
+      color: #eef2ff;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    /* Navbar - menu on LEFT side (Desktop) */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(10, 15, 30, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.3s;
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-direction: row-reverse; /* Logo on right, menu on left */
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .logo span {
+      background: none;
+      color: #c084fc;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      margin-left: 0;
+      padding-left: 0;
+    }
+
+    .nav-link {
+      color: #cbd5e6;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: #3b82f6;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: white;
+    }
+
+    /* Sections */
+    .section {
+      padding: 100px 2rem;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero {
+      padding-top: 120px;
+    }
+    .hero-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .hero-text {
+      flex: 1;
+    }
+    .badge {
+      background: rgba(59,130,246,0.15);
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      color: #60a5fa;
+      margin-bottom: 1rem;
+    }
+    .hero-text h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    .hero-text h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #cbd5e6;
+    }
+    .highlight {
+      color: #3b82f6;
+    }
+    .hero-text p {
+      color: #9ca3af;
+      max-width: 550px;
+      margin-bottom: 2rem;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 0.8rem 1.8rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+    }
+    .primary {
+      background: #3b82f6;
+      color: white;
+    }
+    .primary:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+    }
+    .outline {
+      border: 1px solid #3b82f6;
+      color: #3b82f6;
+      background: transparent;
+    }
+    .outline:hover {
+      background: rgba(59,130,246,0.1);
+    }
+    .hero-image {
+      flex: 0.8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .image-frame {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #3b82f6;
+      box-shadow: 0 20px 35px -10px rgba(0,0,0,0.5);
+      background: #1e293b;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .image-frame:hover {
+      transform: scale(1.02);
+      box-shadow: 0 25px 40px -12px rgba(59,130,246,0.3);
+    }
+    .image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .img-hint {
+      font-size: 0.7rem;
+      margin-top: 12px;
+      color: #6b7280;
+      text-align: center;
+    }
+
+    /* About */
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .section-header h2 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .underline {
+      width: 70px;
+      height: 4px;
+      background: #3b82f6;
+      margin: 0.5rem auto;
+      border-radius: 2px;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+    .about-text p {
+      margin-bottom: 1rem;
+      color: #cbd5e1;
+    }
+    .info-list div {
+      margin: 1rem 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .info-list i {
+      color: #3b82f6;
+      width: 25px;
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    .stat-card {
+      background: #111827;
+      padding: 1.5rem;
+      border-radius: 20px;
+      text-align: center;
+      transition: 0.2s;
+      border: 1px solid #1f2937;
+    }
+    .stat-card i {
+      font-size: 2.5rem;
+      color: #3b82f6;
+    }
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.2rem;
+    }
+    .skill-item {
+      background: #111827;
+      padding: 1rem 1.2rem;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+      border: 1px solid #1e293b;
+    }
+    .skill-item i {
+      font-size: 1.5rem;
+      color: #60a5fa;
+    }
+    .skill-item span {
+      color: #9ca3af;
+      font-size: 0.8rem;
+    }
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+    .project-card {
+      background: #111827;
+      padding: 1.8rem;
+      border-radius: 24px;
+      text-align: center;
+      transition: 0.2s;
+      border: 1px solid #1f2937;
+    }
+    .project-card i {
+      font-size: 2.5rem;
+      color: #3b82f6;
+      margin-bottom: 1rem;
+    }
+    /* Contact */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 2rem;
+    }
+    .contact-card-wa {
+      background: #0f172a;
+      padding: 2rem;
+      border-radius: 32px;
+      text-align: center;
+      border: 1px solid #2d3a5e;
+    }
+    .contact-card-wa i {
+      font-size: 3rem;
+      color: #25D366;
+    }
+    .wa-btn {
+      background: #25D366;
+      color: #0a0f1e;
+      margin-top: 1rem;
+      display: inline-flex;
+    }
+    .contact-form {
+      background: #111827;
+      padding: 2rem;
+      border-radius: 32px;
+    }
+    .input-group {
+      display: flex;
+      align-items: center;
+      background: #1e293b;
+      border-radius: 60px;
+      margin-bottom: 1.2rem;
+      padding: 0.2rem 1rem;
+      border: 1px solid #334155;
+    }
+    .input-group i {
+      color: #60a5fa;
+      margin-right: 12px;
+    }
+    .input-group input, .input-group textarea {
+      background: transparent;
+      border: none;
+      padding: 0.9rem 0;
+      width: 100%;
+      color: white;
+      font-family: inherit;
+      outline: none;
+    }
+    .input-group textarea {
+      padding: 0.8rem 0;
+      resize: vertical;
+    }
+    .full-width {
+      width: 100%;
+      justify-content: center;
+    }
+    .feedback-msg {
+      margin-top: 1rem;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    footer {
+      background: #060b17;
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid #1e293b;
+    }
+    .social-links a {
+      color: #9ca3af;
+      margin: 0 10px;
+      font-size: 1.4rem;
+      transition: 0.2s;
+    }
+    .social-links a:hover {
+      color: #3b82f6;
+    }
+
+    /* NEW PRICING SECTION */
+    .pricing-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .pricing-card {
+      background: linear-gradient(145deg, #0f172a, #0a0f1e);
+      border: 1px solid #2d3a5e;
+      border-radius: 32px;
+      padding: 2rem 2rem;
+      text-align: center;
+      flex: 1;
+      min-width: 240px;
+      transition: all 0.3s;
+    }
+    .pricing-card:hover {
+      transform: translateY(-10px);
+      border-color: #3b82f6;
+      box-shadow: 0 20px 30px -12px rgba(59,130,246,0.2);
+    }
+    .price {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #3b82f6;
+      margin: 1rem 0;
+    }
+    .price small {
+      font-size: 1rem;
+      color: #94a3b8;
+    }
+    .pricing-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Responsive adjustments for menu left alignment */
+    @media (max-width: 850px) {
+      .nav-container {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+      .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background: #0f172ae6;
+        backdrop-filter: blur(16px);
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        padding: 2rem 0;
+        gap: 1.5rem;
+        z-index: 999;
+      }
+      .nav-menu.active {
+        left: 0;
+      }
+      .hamburger {
+        display: block;
+        order: 1;
+      }
+      .logo {
+        order: 2;
+      }
+      .hero-container {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+      .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-buttons {
+        justify-content: center;
+      }
+      .about-grid, .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .section {
+        padding: 80px 1.5rem;
+      }
+    }
+    @media (max-width: 480px) {
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+      .pricing-card {
+        min-width: 100%;
+      }
+    }
+/* ===== ABOUT SECTION ===== */
+.about {
+  padding: 100px 2rem 80px 2rem;
+  background: linear-gradient(135deg, #0a0f1e 0%, #0f172a 100%);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  max-width: 1280px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+/* IFOTO Y'UMUHANDA (About photo) */
+.about-photo-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.about-photo-card {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 25px 40px rgba(0, 0, 0, 0.4), 0 0 0 4px #3b82f6, 0 0 0 8px #1e293b;
+  transition: all 0.4s ease;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+}
+
+.about-photo-card:hover {
+  transform: scale(1.03) translateY(-8px);
+  box-shadow: 0 30px 50px rgba(0, 0, 0, 0.5), 0 0 0 4px #60a5fa, 0 0 0 8px #2d3a5e;
+}
+
+.about-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  display: block;
+}
+
+.about-photo-card:hover .about-img {
+  transform: scale(1.1);
+}
+
+/* Overlay effect */
+.about-photo-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(139,92,246,0.1));
+  pointer-events: none;
+  border-radius: 30px;
+}
+
+/* Text styling */
+.about-text {
+  padding: 1rem;
+}
+
+.about-text p {
+  margin-bottom: 1.2rem;
+  color: #cbd5e1;
+  line-height: 1.7;
+  font-size: 1rem;
+}
+
+.info-list {
+  margin-top: 1.5rem;
+}
+
+.info-list div {
+  margin: 0.8rem 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(59,130,246,0.2);
+}
+
+.info-list i {
+  color: #3b82f6;
+  width: 28px;
+  font-size: 1.2rem;
+}
+
+/* Stats cards */
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+}
+
+.stat-card {
+  background: rgba(17, 24, 39, 0.8);
+  backdrop-filter: blur(10px);
+  padding: 1.5rem 1rem;
+  border-radius: 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(59,130,246,0.3);
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  border-color: #3b82f6;
+  background: #111827;
+}
+
+.stat-card i {
+  font-size: 2.2rem;
+  color: #3b82f6;
+  margin-bottom: 0.8rem;
+}
+
+.stat-card h3 {
+  font-size: 1rem;
+  color: #e2e8f0;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Tablets (768px - 1024px) */
+@media (max-width: 1024px) {
+  .about-photo-card {
+    width: 240px;
+    height: 240px;
+  }
+  
+  .about-grid {
+    gap: 2rem;
+  }
+}
+
+/* Mobile & small tablets (under 768px) */
+@media (max-width: 768px) {
+  .about {
+    padding: 80px 1.5rem 60px 1.5rem;
+  }
+  
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .about-photo-wrapper {
+    order: 1;
+    margin-bottom: 1rem;
+  }
+  
+  .about-photo-card {
+    width: 220px;
+    height: 220px;
+    border-radius: 25px;
+  }
+  
+  .about-text {
+    order: 2;
+    text-align: center;
+    padding: 0;
+  }
+  
+  .info-list div {
+    justify-content: center;
+  }
+  
+  .about-stats {
+    order: 3;
+    margin-top: 1rem;
+  }
+}
+
+/* Small phones (under 480px) */
+@media (max-width: 480px) {
+  .about {
+    padding: 70px 1rem 50px 1rem;
+  }
+  
+  .about-photo-card {
+    width: 300px;
+    height: 430px;
+    border-radius: 20px;
+  }
+  
+  .about-photo-card {
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3), 0 0 0 3px #3b82f6, 0 0 0 6px #1e293b;
+  }
+  
+  .about-text p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  
+  .stat-card {
+    padding: 1rem;
+  }
+  
+  .stat-card i {
+    font-size: 1.8rem;
+  }
+  
+  .stat-card h3 {
+    font-size: 0.85rem;
+  }
+  
+  .info-list div {
+    font-size: 0.85rem;
+  }
+}
+
+/* Landscape mode for phones */
+@media (max-width: 768px) and (orientation: landscape) {
+  .about {
+    padding: 60px 1.5rem 40px 1.5rem;
+  }
+  
+  .about-photo-card {
+    width: 200px;
+    height: 200px;
+  }
+  
+  .about-grid {
+    gap: 1.5rem;
+  }
+}
+  </style>
+  <!-- EXTRA ENHANCEMENTS: IMAGE QUALITY, WHATSAPP BUTTON LAYOUT, RESPONSIVE FIXES, MENU LEFT SIDE IMPROVEMENTS (NO CODE REMOVED) -->
+  <style>
+    /* IMPROVED IMAGE STYLES - BETTER VISUALS WITHOUT REMOVING ANY EXISTING CODE */
+    .image-frame img, .about-img {
+      transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1), filter 0.3s ease;
+      filter: brightness(1.02) contrast(1.02);
+    }
+    .image-frame:hover img, .about-photo-card:hover .about-img {
+      filter: brightness(1.05) contrast(1.05);
+    }
+    .image-frame {
+      background: radial-gradient(circle at 30% 20%, #2d3a5e, #0f172a);
+    }
+    /* WhatsApp button: ensure it appears BELOW all text, not sticking */
+    .contact-card-wa a {
+      display: inline-block;
+      margin-top: 1.5rem !important;
+      margin-bottom: 0.5rem !important;
+      background: #25D366;
+      color: #0a0f1e;
+      padding: 12px 24px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.2);
+    }
+    .contact-card-wa a:hover {
+      transform: translateY(-3px);
+      background: #20b859;
+      box-shadow: 0 8px 18px rgba(37, 211, 102, 0.3);
+    }
+    /* Additional left menu safety: no overlapping profile image on desktop */
+    @media (min-width: 851px) {
+      .navbar {
+        padding-left: 2rem;
+        padding-right: 2rem;
+      }
+      .nav-menu {
+        margin-left: 0;
+      }
+      .hero-image {
+        margin-top: 0;
+      }
+    }
+    /* Better responsive for hero profile image on all devices */
+    @media (max-width: 600px) {
+      .image-frame {
+        width: 200px;
+        height: 200px;
+      }
+    }
+    @media (min-width: 1400px) {
+      .image-frame {
+        width: 300px;
+        height: 300px;
+      }
+      .about-photo-card {
+        width: 320px;
+        height: 320px;
+      }
+    }
+    /* Form fields perfect on mobile */
+    @media (max-width: 550px) {
+      .input-group {
+        flex-wrap: wrap;
+        border-radius: 28px;
+      }
+      .contact-form, .contact-card-wa {
+        padding: 1.5rem;
+      }
+      .btn.full-width {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+    /* Pricing note style enhancement */
+    .pricing-note {
+      text-align: center;
+      margin-top: 1.8rem;
+      font-size: 0.9rem;
+      color: #94a3b8;
+      background: rgba(59,130,246,0.08);
+      display: inline-block;
+      width: auto;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+    }
+    /* Seamless menu left alignment even when fixed, no overlay on profile */
+    .nav-menu .nav-link {
+      letter-spacing: 0.3px;
+    }
+    .hero-container {
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="logo">Eric<span>Dev</span></div>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </nav>
+
+  <section id="home" class="section hero">
+    <div class="hero-container container">
+      <div class="hero-text">
+        <div class="badge">👋 Hello, I'm</div>
+        <h1>Eric Developer</h1>
+        <h2>Full‑Stack <span class="highlight">Engineer</span></h2>
+        <p>PHP • Node.js • MySQL • JavaScript • HTML/CSS — I build robust web apps, APIs, and dynamic systems. Let’s create something exceptional.</p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn primary">📩 Hire Me</a>
+          <a href="#projects" class="btn outline">✨ View Work</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="image-frame">
+          <!-- Replace with your actual picture: Just change the src to your image file name, e.g., "eric-photo.jpg" -->
+          <img src="eric5.png" alt="Eric Developer" id="profileImg">
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section id="about" class="section about">
+  <div class="container">
+    <div class="section-header">
+      <h2>About Me</h2>
+      <div class="underline"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-photo-wrapper">
+        <div class="about-photo-card">
+          <img src="eric4.png" alt="Eric Developer" class="about-img">
+        </div>
+      </div>
+      <div class="about-text">
+        <p>I'm Eric, a passionate developer with deep expertise in <strong>PHP, Node.js, MySQL, and modern JavaScript</strong>. I love crafting backend logic, designing databases, and building seamless front-end experiences.</p>
+        <p>Over the years, I've delivered scalable APIs, real-time dashboards, and full-stack applications. My approach combines clean code, performance, and user-centric design — whether on mobile or desktop.</p>
+        <div class="info-list">
+          <div><i class="fas fa-map-marker-alt"></i> Kigali, Rwanda (Remote / Worldwide)</div>
+          <div><i class="fas fa-code"></i> 2+ years of experience</div>
+          <div><i class="fas fa-database"></i> MySQL  expert</div>
+        </div>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card"><i class="fab fa-php"></i><h3>PHP </h3></div>
+        <div class="stat-card"><i class="fab fa-node-js"></i><h3>Node.js / Express</h3></div>
+        <div class="stat-card"><i class="fas fa-database"></i><h3>MySQL / SQL</h3></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <section id="skills" class="section skills">
+    <div class="container">
+      <div class="section-header">
+        <h2>Technical Arsenal</h2>
+        <div class="underline"></div>
+        <p>Core technologies I use daily — backend & frontend expertise</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-item"><i class="fab fa-php"></i> PHP <span>( OOP)</span></div>
+        <div class="skill-item"><i class="fab fa-node-js"></i> Node.js <span>(Express, REST)</span></div>
+        <div class="skill-item"><i class="fas fa-database"></i> MySQL <span>(optimization, complex)</span></div>
+        <div class="skill-item"><i class="fab fa-js"></i> JavaScript </div>
+        <div class="skill-item"><i class="fab fa-html5"></i> HTML5 <span>(semantic)</span></div>
+        <div class="skill-item"><i class="fab fa-css3-alt"></i> CSS3 <span>(Flex/Grid, responsive)</span></div>
+        <div class="skill-item"><i class="fab fa-git-alt"></i> Git & GitHub</div>
+        <div class="skill-item"><i class="fas fa-cloud"></i> RESTful APIs / JWT</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW PRICING SECTION: 100,000 to 1,000,000 RWF (IMPROVED VISUALS) -->
+  <section id="pricing" class="section pricing">
+    <div class="container">
+      <div class="section-header">
+        <h2>Investment & Value</h2>
+        <div class="underline"></div>
+        <p>From concept to completion — custom websites built with excellence</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>Standard</h3>
+          <div class="price">100,000 RWF</div>
+          <p>Professional website, responsive design, contact form, basic SEO, 5 pages.</p>
+        </div>
+        <div class="pricing-card">
+          <h3>Premium</h3>
+          <div class="price">500,000 RWF</div>
+          <p>Full-stack web app, database integration, custom dashboard, API ready.</p>
+        </div>
+        <div class="pricing-card">
+          <h3>Enterprise</h3>
+          <div class="price">1,000,000 RWF</div>
+          <p>Scalable platform, real-time features, advanced security, dedicated support.</p>
+        </div>
+      </div>
+      <!-- Extra note about pricing range - no existing code removed -->
+      <div style="text-align: center; margin-top: 1.5rem;">
+        <span class="pricing-note"><i class="fas fa-chart-line"></i> Flexible budgets: from 100k to 1M RWF — let's build your vision!</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section projects">
+    <div class="container">
+      <div class="section-header">
+        <h2>Recent Builds</h2>
+        <div class="underline"></div>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card"><i class="fas fa-chart-line"></i><h3>Real-Time Dashboard</h3><p>Node.js + Socket.io + MySQL — live analytics.</p></div>
+        <div class="project-card"><i class="fas fa-store"></i><h3>E‑commerce API</h3><p>PHP & MySQL, cart & order management.</p></div>
+        <div class="project-card"><i class="fas fa-tasks"></i><h3>TaskFlow Manager</h3><p>Node/Express + MySQL, JWT authentication.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section contact">
+    <div class="container">
+      <div class="section-header">
+        <h2>Contact me</h2>
+        <div class="underline"></div>
+        <p>Have an opportunity? Fill the form — I’ll receive your details instantly on WhatsApp! 📲</p>
+      </div>
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <div class="contact-card-wa">
+            <i class="fab fa-whatsapp"></i>
+            <h3>WhatsApp Direct</h3>
+            <p><strong>+250 798 740 065</strong></p>
+            <p>Send me a message or use the form below — I’ll reply fast.</p>
+            <!-- REDESIGNED BUTTON: below text, no stickiness, block style (improved positioning) -->
+            <a href="https://wa.me/250798740065?text=Hello%20Eric!%20I%20have%20a%20project%20for%20you."
+               target="_blank"
+               style="background:#25D366; color:#0a0f1e; padding:12px 20px; border-radius:40px; text-decoration:none; display:inline-block; margin-top:1rem; font-weight:bold; width:auto;">
+               💬 Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+        <div class="contact-form">
+          <form id="jobForm">
+            <div class="input-group"><i class="fas fa-user"></i><input type="text" id="name" placeholder="Full Name *" required></div>
+            <div class="input-group"><i class="fas fa-envelope"></i><input type="email" id="email" placeholder="Email Address *" required></div>
+            <!-- NEW PHONE NUMBER FIELD (kept intact) -->
+            <div class="input-group"><i class="fas fa-phone-alt"></i><input type="tel" id="phone" placeholder="Your Phone Number (WhatsApp preferred) *" required></div>
+            <div class="input-group"><i class="fas fa-briefcase"></i><input type="text" id="position" placeholder="Job Title / Opportunity *" required></div>
+            <!-- NEW PROJECT DESCRIPTION FIELD (how they want project to look) -->
+            <div class="input-group"><i class="fas fa-palette"></i><textarea id="projectVision" rows="2" placeholder="Describe how you want your project to look (style, colors, features)..." required></textarea></div>
+            <div class="input-group"><i class="fas fa-comment-dots"></i><textarea id="message" rows="2" placeholder="Additional details / requirements... *" required></textarea></div>
+            <button type="submit" id="sendWaBtn" class="btn primary full-width"><i class="fab fa-whatsapp"></i> Send Info to my WhatsApp</button>
+            <p id="formFeedback" class="feedback-msg"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <p>© 2026 Eric Developer — Full‑Stack Portfolio | Built with PHP, Node.js & ❤️</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+        <a href="https://wa.me/250798740065" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  // ========== SCRIPT.JS ==========
+  // Mobile menu toggle
+  const hamburger = document.getElementById('hamburger');
+  const navMenu = document.getElementById('navMenu');
+  hamburger.addEventListener('click', () => {
+    navMenu.classList.toggle('active');
+  });
+
+  // Close menu on link click
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      navMenu.classList.remove('active');
+    });
+  });
+
+  // Active link highlight on scroll
+  const sections = document.querySelectorAll('.section');
+  const navLinks = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 100;
+      if (scrollY >= sectionTop) {
+        current = section.getAttribute('id');
+      }
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${current}`) {
+        link.classList.add('active');
+      }
+    });
+  });
+
+  // ************** WHATSAPP INTEGRATION **************
+  const WA_PHONE = "250798740065";
+
+  function buildWhatsAppMessage(name, email, phone, position, projectVision, message) {
+    return `Hello Eric!
+
+📌 *NEW PROJECT INQUIRY*
+👤 Name: ${name}
+📧 Email: ${email}
+📞 Phone: ${phone}
+💼 Role/Opportunity: ${position}
+
+🎨 *Project Vision / Design Request:*
+${projectVision}
+
+📝 *Additional Message:*
+${message}
+
+-- Sent from Eric's Portfolio Form (Full-Stack Developer)`;
+  }
+
+  const form = document.getElementById('jobForm');
+  const feedbackEl = document.getElementById('formFeedback');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const position = document.getElementById('position').value.trim();
+    const projectVision = document.getElementById('projectVision').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    if (!name || !email || !phone || !position || !projectVision || !message) {
+      feedbackEl.style.color = "#f87171";
+      feedbackEl.innerHTML = "⚠️ Please fill all fields (Name, Email, Phone, Role, Project Vision, Message).";
+      return;
+    }
+
+    if (!email.includes('@') || !email.includes('.')) {
+      feedbackEl.style.color = "#f87171";
+      feedbackEl.innerHTML = "⚠️ Enter a valid email address.";
+      return;
+    }
+
+    if (phone.length < 8) {
+      feedbackEl.style.color = "#f87171";
+      feedbackEl.innerHTML = "⚠️ Please enter a valid phone number.";
+      return;
+    }
+
+    feedbackEl.style.color = "#facc15";
+    feedbackEl.innerHTML = "📤 Preparing WhatsApp message...";
+
+    const rawMessage = buildWhatsAppMessage(name, email, phone, position, projectVision, message);
+    const waLink = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(rawMessage)}`;
+
+    // Open WhatsApp chat with prefilled detailed message
+    window.location.href = waLink;
+
+    feedbackEl.style.color = "#4ade80";
+    feedbackEl.innerHTML = "✅ Redirecting to WhatsApp... Please send the message!";
+
+    // fallback alternative link
+    setTimeout(() => {
+      if (!document.getElementById('altLink')) {
+        const altLink = document.createElement('a');
+        altLink.id = 'altLink';
+        altLink.href = waLink;
+        altLink.target = '_blank';
+        altLink.style.color = '#60a5fa';
+        altLink.style.display = 'inline-block';
+        altLink.style.marginTop = '8px';
+        altLink.innerHTML = '🔁 Click here if WhatsApp didn\'t open automatically';
+        feedbackEl.appendChild(altLink);
+      } else {
+        document.getElementById('altLink').href = waLink;
+      }
+    }, 800);
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const hash = this.getAttribute('href');
+      if (hash === "#" || hash === "") return;
+      const target = document.querySelector(hash);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  console.log("✅ Portfolio ready! WhatsApp fixed, images enhanced, menu left side, full responsive, pricing added.");
+</script>
+</body>
+</html>
